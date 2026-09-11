@@ -1,0 +1,158 @@
+[
+  {
+    "source": "insitu_validation_2019/scripts/generate_insitu_predobs_heatmaps.py",
+    "source_sha256": "283cd82ec64af90948b311d9312e713445f2f127f7f324d712ec92e0ea715650",
+    "file": "scripts/analysis/insitu_2019.py",
+    "release_sha256": "a93a073ac26345e30be59b4d07027f7f5b46b2b063126fd59366364a8e08b830"
+  },
+  {
+    "source": "satellite_validation/scripts/generate_satellite_predobs_heatmaps.py",
+    "source_sha256": "2bfaf80b86b3ecc8ec2cbbb7fd9c8361ee07218e8b0582bc87cffaecac190f3e",
+    "file": "scripts/analysis/satellite_2019.py",
+    "release_sha256": "8e3fc1a52abbb601f4f6614c786d700b2a99d8bfbaae7957ad653fef5249bd76"
+  },
+  {
+    "source": "insitu_validation_2019/data/insitu_metrics.csv",
+    "source_sha256": "ec8d99716ae55da277a485e35726faecd1f33a8e30de54a895e5bfb55e1a2694",
+    "file": "figures/data/observations/insitu_metrics.csv",
+    "release_sha256": "ec8d99716ae55da277a485e35726faecd1f33a8e30de54a895e5bfb55e1a2694"
+  },
+  {
+    "source": "insitu_validation_2019/data/station_to_seed_grid_mapping.csv",
+    "source_sha256": "d621ae1e63a1132d0e888968fe50776fcc046b1df42b5296a9030357c1d19e8b",
+    "file": "figures/data/observations/station_to_seed_grid_mapping.csv",
+    "release_sha256": "d621ae1e63a1132d0e888968fe50776fcc046b1df42b5296a9030357c1d19e8b"
+  },
+  {
+    "source": "satellite_validation/data/satellite_metrics.csv",
+    "source_sha256": "1ce5fa15d67bf860d11e4ef2a097f06c724df4fd85b239dfb621c24611929078",
+    "file": "figures/data/observations/satellite_metrics.csv",
+    "release_sha256": "1e7a4261a8e044fcda5693687d5a44de653aea0cbe9ab1d76be37f354e6963e3"
+  },
+  {
+    "source": "output/seed_damping_diagnostics/damping_daily.csv",
+    "source_sha256": "23020c269a5fbd283ec9348afdf7d5fd47a0b137aa11e79685251089839656aa",
+    "file": "figures/data/damping/damping_daily.csv",
+    "release_sha256": "9e7df24a54c178d722a67d1dd64746f3a21c1ba970a9de478ac25050aba4fbe3"
+  },
+  {
+    "source": "output/seed_damping_diagnostics/damping_summary.csv",
+    "source_sha256": "01fe51b715c699b8f554a2845f8aa5c2aee046a3bd542db7a80577e1a1ef7d9c",
+    "file": "figures/data/damping/damping_summary.csv",
+    "release_sha256": "94b5f57e29e44bdef8181b71bffe0c672d4e3136c8524c794813ee0f15722206"
+  },
+  {
+    "source": "output/seed_damping_diagnostics/category_area_daily.csv",
+    "source_sha256": "bc327ccf0f23ae817acf0237fcebe237793fe964f6338c775f427af0d788db4e",
+    "file": "figures/data/damping/category_area_daily.csv",
+    "release_sha256": "a0fb6a1b002f10c13b7f8789c847a0636f596084f8314c8479208f2402e18256"
+  },
+  {
+    "source": "output/seed_damping_diagnostics/october_13_2020.csv",
+    "source_sha256": "a35efa7d5760dcce30c7196955aef204a0ca822a882f0e7fdd8d1f667fef56d6",
+    "file": "figures/data/damping/october_13_2020.csv",
+    "release_sha256": "d727eaa7268e4f3dae3ff7d9e07057b894455ddb40ed87033ab551a311fe5d71"
+  },
+  {
+    "source": "manuscript_figures/results/usdm_elm_emulator_validation_2020/data/usdm_elm_emulator_validation_2020.npz",
+    "source_sha256": "adbfaaee157a90109c4b7f59620f3156b773102eece0243364bab3560e547e46",
+    "file": "figures/data/usdm_2020.npz",
+    "release_sha256": "adbfaaee157a90109c4b7f59620f3156b773102eece0243364bab3560e547e46"
+  },
+  {
+    "source": "insitu_validation_2019/data/paired_gridcell_day_values.csv",
+    "source_sha256": "a1d2d77fa978c0ab5f630f6d0a1ab6ebe3aa25f1957f697bb55ebd626eb0499b",
+    "file": "figures/data/observations/paired_station_values.csv",
+    "release_sha256": "5cf4591856d82c45dda7bf97c4401fe4d3f01e05420d25708bd2ed1d3accba11"
+  },
+  {
+    "source": "insitu_validation_2019/insitu_validation_manifest.json",
+    "source_sha256": "0f6f9fcc12206c1ffcf8f232cf8478d1be3b3622efba3799555eea4a38af6f63",
+    "file": "docs/evidence/insitu_validation_manifest.json",
+    "release_sha256": "efb74e4171153858e7fb4a230e19e30218b211bdd3c22756dcf46a0362f98037"
+  },
+  {
+    "source": "satellite_validation/satellite_validation_manifest.json",
+    "source_sha256": "d3fee9e6b3fd87f9ab4a261ee8c4a40bdede973852b73ff1fccdca6d42f0cdd4",
+    "file": "docs/evidence/satellite_validation_manifest.json",
+    "release_sha256": "48aaf9c76ffb74b1bf4775f2acc44e67e818b0ff689caa3828e84e66b2b95f02"
+  },
+  {
+    "source": "satellite_validation/diagnostics/alignment_diagnostics.json",
+    "source_sha256": "f644663c3d6264acb564d171e647d4d811b8635e571ae0da87941e19b26cd6b1",
+    "file": "docs/evidence/alignment_diagnostics.json",
+    "release_sha256": "03f429e3b74f77611aaf10af95b3adb3456291d9f32bb1a124c27cfdafc5f8c0"
+  },
+  {
+    "source": "Base ConvLSTM models/WeeklyPredictionModels/TrainConvLSTM.py",
+    "source_sha256": "a12dbe03b00c5b8a5cd712f039dc12dc9b74869e1ee9a68fd7c2f96de369a665",
+    "file": "src/seed/training/historical.py",
+    "release_sha256": "e6927f239f74d34d3c73ab3a3f5bff679814bc92b80e12d54365032ef2d72e96"
+  },
+  {
+    "source": "independent_holdout_2020/metrics/canonical_2020_metrics.csv",
+    "source_sha256": "051c8e53f5c2c5794c34764dc419adbba7ce3bf08f46c87ac60fa69f415fe05a",
+    "file": "figures/data/canonical_2020_metrics.csv",
+    "release_sha256": "b0683e94c1021930e3fc1af3ddc8eadb776e0c20d5158c1745f0a4457ccf76e7"
+  },
+  {
+    "source": "independent_holdout_2020/metrics/continuous_2020_context_sensitivity.csv",
+    "source_sha256": "f6bf722f1774c4419300d3fd29c2c6a7e48ce1fced9996c8ce6a53126e8a27f0",
+    "file": "figures/data/continuous_2020_context_sensitivity.csv",
+    "release_sha256": "67236ccd455e9f4db7c2f6e69c7ca25f485f3b671e5f4e64fe2a495fd6353d29"
+  },
+  {
+    "source": "independent_holdout_2020/metrics/joint_et_sm_dryness_2020.csv",
+    "source_sha256": "d824b2c3429f85a2b70ab7feea248454621c07f3735be5c9a9fc219eb8e06695",
+    "file": "figures/data/joint_et_sm_dryness_2020.csv",
+    "release_sha256": "c080033c60f086555c99ef812e4edc09b747ff14b722b42d66cd7ce6bf7759bd"
+  },
+  {
+    "source": "independent_holdout_2020/metrics/per_date_spatial_metrics_2020.csv",
+    "source_sha256": "85f412d3af7778fb954e9772934ae12f8702a8df9d15af5ed5e794a75c5186fb",
+    "file": "figures/data/per_date_spatial_metrics_2020.csv",
+    "release_sha256": "c66c55f57495fed7e745c754fabe170f13dd7a9524f7d7b93151d522326b75ab"
+  },
+  {
+    "source": "output/seed_damping_diagnostics/run_seed_damping_diagnostics.py",
+    "source_sha256": "2857afef33d81c0a08379d2936c094f4d7e013aafabc436e55d2ba4615a0273c",
+    "file": "scripts/analysis/damping_2020.py",
+    "release_sha256": "4e6e1577de8cd4ba472c02b4df96391c882f9b8750be0c620175143194198ab0"
+  },
+  {
+    "source": "manuscript_figures/results/usdm_elm_emulator_validation/scripts/generate_usdm_elm_emulator_validation.py",
+    "source_sha256": "37885127b3641d82151cde11ee9caad40a04ffa3fef32ecc7fb44d99b1e4d92e",
+    "file": "src/seed/evaluation/categories.py",
+    "release_sha256": "0686ac3f0d0147eee6277675980c506bdb06a1ee957faffc8a6cbf89384192b6"
+  },
+  {
+    "source": "elm_runtime_benchmark/scripts/run_case_repetitions.py",
+    "source_sha256": "72bcf461ee7b3d1af7a139a4b8aaa86ce7adc881563a4dc79d698f7316d853a6",
+    "file": "scripts/benchmark/run_case_repetitions.py",
+    "release_sha256": "e1cc9451dc934e31db205b9563dbff58e619590f816709bb4acb2eedeb141c42"
+  },
+  {
+    "source": "elm_runtime_benchmark/scripts/extract_endpoint.py",
+    "source_sha256": "c2a853b81c61c15e7ae884e9fc3c5a083f6d59701cd3921d80b6498c31a84820",
+    "file": "scripts/benchmark/extract_endpoint.py",
+    "release_sha256": "c2a853b81c61c15e7ae884e9fc3c5a083f6d59701cd3921d80b6498c31a84820"
+  },
+  {
+    "source": "elm_runtime_benchmark/scripts/aggregate_results.py",
+    "source_sha256": "1593235fe342b648b253c79e3e2d837acb4af296a89739e7746fd38ceeb0b836",
+    "file": "scripts/benchmark/aggregate_results.py",
+    "release_sha256": "3133840d9f4289134f74bffa5d2db79061dd5b47ac63537142df3ca72a51a664"
+  },
+  {
+    "source": "elm_runtime_benchmark/scripts/validate_2019_forcing.py",
+    "source_sha256": "110777b81b59c0cba61b6e06307a51ec02991d93105bc0fcf699c3a6dfdb4629",
+    "file": "scripts/benchmark/validate_2019_forcing.py",
+    "release_sha256": "1fa9c86afcc96aa8081a3f40c2721e272c4f840ed94265dfdc9c212c141dcfe0"
+  },
+  {
+    "source": "elm_runtime_benchmark/scripts/validate_restarts.py",
+    "source_sha256": "17ce3962c9208078857e764bcbadcce9689c53c1f83e63bb7a046b795fe64858",
+    "file": "scripts/benchmark/validate_restarts.py",
+    "release_sha256": "6a68be9b9e376e3183e6e2324bad7ff179ada420a2ea7351e6e89f9f3315d907"
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "manuscript": "SEED_Manuscript_20260902 (1).pdf",
+  "manuscript_sha256": "86373ad5d5a9ec9e47e9de6d083efb515a2029c5faba79371f208cebde0327a2",
+  "method": "embedded image extraction; no resampling",
+  "figures": [
+    {
+      "figure": 1,
+      "page": 5,
+      "image_index": 0,
+      "file": "figure01_experiment_design.png",
+      "width": 4800,
+      "height": 2550,
+      "sha256": "0e3f18e3ca75b8eef20c6225ff690f4155d612638baf1728e9b460033db1a260"
+    },
+    {
+      "figure": 2,
+      "page": 6,
+      "image_index": 0,
+      "file": "figure02_convlstm_architectures.png",
+      "width": 3202,
+      "height": 2103,
+      "sha256": "ba476ae753662b2ec787149d12b5ea34a40c59c8914f7559e033de3dd5698331"
+    },
+    {
+      "figure": 3,
+      "page": 7,
+      "image_index": 0,
+      "file": "figure03_study_domain.png",
+      "width": 2700,
+      "height": 1800,
+      "sha256": "d817fd46ae42595ab764bf6cc4c8dbd1a0786abd0a5481b249fa517e73ef648c"
+    },
+    {
+      "figure": 4,
+      "page": 12,
+      "image_index": 0,
+      "file": "figure04_ameriflux_et.png",
+      "width": 4320,
+      "height": 1710,
+      "sha256": "2d24828e63b832553a46bee9da82e5a81e6b68baaa95510337f0a385fa40bd26"
+    },
+    {
+      "figure": 5,
+      "page": 13,
+      "image_index": 0,
+      "file": "figure05_scan_sm.png",
+      "width": 4320,
+      "height": 1710,
+      "sha256": "83ef73cf5f6be75905c86d9baf92c54332ddb93b2efa2518f2293db36f5c76ca"
+    },
+    {
+      "figure": 6,
+      "page": 13,
+      "image_index": 1,
+      "file": "figure06_modis_et.png",
+      "width": 4410,
+      "height": 1752,
+      "sha256": "5bb4904d0145ed72fa33d1cb4a6eae06fb11aa03948e67fb3461aba1f119ba24"
+    },
+    {
+      "figure": 7,
+      "page": 14,
+      "image_index": 0,
+      "file": "figure07_smap_sm.png",
+      "width": 4410,
+      "height": 1967,
+      "sha256": "80bb2125ad598115072056d815d1807e1c826ca20f8bdfdd50495ad89379f75e"
+    },
+    {
+      "figure": 8,
+      "page": 14,
+      "image_index": 1,
+      "file": "figure08_endpoint_fields.png",
+      "width": 4320,
+      "height": 2550,
+      "sha256": "ee5f417cac0b9357b0bb041aa9acacbb844cd91dcfea2f325db197e76fe867b0"
+    },
+    {
+      "figure": 15,
+      "page": 20,
+      "image_index": 1,
+      "file": "figure15_usdm_comparison.png",
+      "width": 4320,
+      "height": 3840,
+      "sha256": "9cc7406dedbdee58357537f9a448fc69890f6b7d04ac57e64ccf01e5fdc1290d"
+    },
+    {
+      "figure": 16,
+      "page": 22,
+      "image_index": 0,
+      "file": "figure16_application.png",
+      "width": 4319,
+      "height": 2906,
+      "sha256": "49fcc284af9039c800b55ce6a3c60f142d4c82a430c1c9da10f16121db9a928a"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 
 function mockLayer(layer: string) {
@@ -275,6 +276,16 @@ test("dashboard renders selected model provenance for all horizons", async ({ pa
   await page.getByRole("tab", { name: "ET" }).click();
   await expect(page.getByRole("button", { name: "Download Evapotranspiration endpoint GeoJSON" })).toBeEnabled();
   await expect(page.getByRole("heading", { name: "Evapotranspiration" })).toBeVisible();
+  const downloadEvent = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download Evapotranspiration endpoint GeoJSON" }).click();
+  const download = await downloadEvent;
+  const downloadPath = await download.path();
+  expect(downloadPath).not.toBeNull();
+  const exported = JSON.parse(await readFile(downloadPath!, "utf8"));
+  expect(exported.type).toBe("FeatureCollection");
+  expect(exported.features).toHaveLength(9);
+  expect(exported.features[0].properties.units).toBe("mm/day");
+
   await page.getByRole("tab", { name: "SM" }).click();
   await expect(page.getByRole("button", { name: "Download Soil-moisture endpoint GeoJSON" })).toBeEnabled();
   await expect(page.getByRole("heading", { name: "Soil moisture" })).toBeVisible();

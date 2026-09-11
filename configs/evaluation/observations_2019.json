@@ -1,0 +1,66 @@
+{
+  "selection_period": "2019",
+  "evaluation_role": "external benchmarks during model selection",
+  "records": [
+    {
+      "target": "ET",
+      "horizon": 7,
+      "model_id": "001_base_7var_weekly_ARconvlstm_7d_low_lr_clip",
+      "architecture": "autoregressive",
+      "corrected_2019_prediction": {
+        "path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/001_base_7var_weekly_ARconvlstm_7d_low_lr_clip/endpoint_predictions_2019.npz",
+        "sha256": "b13a8a9fe3ff43b01b6abf4d541ba0443a5958e2e92471de40e50bddff3d2db9"
+      }
+    },
+    {
+      "target": "ET",
+      "horizon": 30,
+      "model_id": "029_base_7var_monthly_Seq2seqconvlstm_30d_compact_1layer",
+      "architecture": "seq2seq",
+      "corrected_2019_prediction": {
+        "path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/029_base_7var_monthly_Seq2seqconvlstm_30d_compact_1layer/endpoint_predictions_2019.npz",
+        "sha256": "206c31fbbb250f3fd493d19ecabab6177997f4e79aca969d18f9ad59b60fb8df"
+      }
+    },
+    {
+      "target": "ET",
+      "horizon": 90,
+      "model_id": "034_base_7var_seasonal_ARconvlstm_90d_compact_1layer",
+      "architecture": "autoregressive",
+      "corrected_2019_prediction": {
+        "path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/034_base_7var_seasonal_ARconvlstm_90d_compact_1layer/endpoint_predictions_2019.npz",
+        "sha256": "0473b001687fcb83afe836c983a7bea3f30065327760dacc6382481f176d955e"
+      }
+    },
+    {
+      "target": "SM",
+      "horizon": 7,
+      "model_id": "007_base_7var_weekly_DEconvlstm_7d_low_lr_wd_hidden48",
+      "architecture": "encdec",
+      "corrected_2019_prediction": {
+        "path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/007_base_7var_weekly_DEconvlstm_7d_low_lr_wd_hidden48/endpoint_predictions_2019.npz",
+        "sha256": "6d2622bf379ce2a52a6ee19b6cef570fc51426b35cd7c0000a1aaab91b7a5445"
+      }
+    },
+    {
+      "target": "SM",
+      "horizon": 30,
+      "model_id": "024_base_7var_monthly_DEconvlstm_30d_compact_1layer",
+      "architecture": "encdec",
+      "corrected_2019_prediction": {
+        "path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/024_base_7var_monthly_DEconvlstm_30d_compact_1layer/endpoint_predictions_2019.npz",
+        "sha256": "541e21929e67702233b2ffb87b331a175fd6b2a33ca5eeedf6707e025d8ba5e3"
+      }
+    },
+    {
+      "target": "SM",
+      "horizon": 90,
+      "model_id": "037_base_7var_seasonal_DEconvlstm_90d_low_lr_wd_hidden48",
+      "architecture": "encdec",
+      "corrected_2019_prediction": {
+        "path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/037_base_7var_seasonal_DEconvlstm_90d_low_lr_wd_hidden48/endpoint_predictions_2019.npz",
+        "sha256": "f035c58b2360aa5f5f8a44b9bf0ac097fae42b06a452d2936685b9ed14158a50"
+      }
+    }
+  ]
+}

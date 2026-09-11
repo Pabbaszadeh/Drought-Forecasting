@@ -40,8 +40,8 @@ def map_axis(axis, show_left, show_bottom):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     root = Path(__file__).resolve().parents[1]
-    parser.add_argument("--data", type=Path, default=root / "data" / "figure10_joint_dryness_fields.npz")
-    parser.add_argument("--output", type=Path, default=root / "final" / "figure10_joint_et_sm_dryness.png")
+    parser.add_argument("--data", type=Path, default=root / "data" / "figure14_joint_dryness_fields.npz")
+    parser.add_argument("--output", type=Path, default=root / "final" / "figure14_joint_et_sm_dryness.png")
     args = parser.parse_args()
     with np.load(args.data, allow_pickle=False) as archive:
         data = {key: archive[key] for key in archive.files}

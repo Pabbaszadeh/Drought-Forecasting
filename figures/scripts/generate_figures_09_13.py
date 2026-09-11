@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate paper Figures 5-9 from compact derived metrics."""
+"""Regenerate manuscript Figures 9-13 from compact derived metrics."""
 
 from __future__ import annotations
 
@@ -271,11 +271,11 @@ def main():
     parser.add_argument("--output-dir", type=Path, default=root / "final")
     args = parser.parse_args()
     data = load_data(args.data_dir)
-    metric_map(data, "RMSE", args.output_dir / "figure05_gridcell_temporal_rmse.png")
-    metric_map(data, "KGE", args.output_dir / "figure06_gridcell_temporal_kge.png")
-    gain_map(data, "RMSE", args.output_dir / "figure07_rmse_gain_vs_persistence.png")
-    gain_map(data, "KGE", args.output_dir / "figure08_kge_gain_vs_persistence.png")
-    daily_metrics(data, args.output_dir / "figure09_daily_spatial_metrics.png")
+    metric_map(data, "RMSE", args.output_dir / "figure09_gridcell_temporal_rmse.png")
+    metric_map(data, "KGE", args.output_dir / "figure10_gridcell_temporal_kge.png")
+    gain_map(data, "RMSE", args.output_dir / "figure11_rmse_gain_vs_persistence.png")
+    gain_map(data, "KGE", args.output_dir / "figure12_kge_gain_vs_persistence.png")
+    daily_metrics(data, args.output_dir / "figure13_daily_spatial_metrics.png")
 
 
 if __name__ == "__main__":

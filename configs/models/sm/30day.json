@@ -3,7 +3,9 @@
   "lead_days": 30,
   "input_days": 45,
   "architecture": "encoder_decoder",
-  "hidden_channels": [64],
+  "hidden_channels": [
+    64
+  ],
   "learning_rate": 0.0003,
   "gradient_clip_norm": null,
   "batch_size": 2,
@@ -12,5 +14,19 @@
   "random_seed": 20260706,
   "checkpoint": "checkpoints/selected_2019/Monthly/target_specific/keras_convlstm_sm_best.keras",
   "normalization": "checkpoints/selected_2019/Monthly/target_specific/keras_convlstm_sm_norms.npz",
-  "checkpoint_sha256": "599c9de5ce721cf3d544c94c72cebad69cd4933f1e3272ff1748c334175f444c"
+  "checkpoint_sha256": "599c9de5ce721cf3d544c94c72cebad69cd4933f1e3272ff1748c334175f444c",
+  "weight_decay": null,
+  "mixed_precision": "off",
+  "reduce_lr_patience": 5,
+  "reduce_lr_factor": 0.5,
+  "min_lr": 1e-06,
+  "scheduler": "none",
+  "use_sm_feature": 0,
+  "model_id": "024_base_7var_monthly_DEconvlstm_30d_compact_1layer",
+  "selection_rule": "mean ordinal rank of SM RMSE ascending and SM KGE descending among scientifically eligible Base ConvLSTM candidates; tie-break by lower SM RMSE, higher SM KGE, then model ID",
+  "validation_2019": {
+    "RMSE": 0.043269599874120004,
+    "KGE": 0.7919379946732018
+  },
+  "source_config_sha256": "d1eed3fb152cd1874ae943bfddb86bdebd9324f496781c9ed5dee703beaab373"
 }

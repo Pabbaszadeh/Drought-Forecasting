@@ -10,11 +10,11 @@ from pathlib import Path
 from PIL import Image
 
 FIGURES = {
-    5: "figure05_gridcell_temporal_rmse.png",
-    6: "figure06_gridcell_temporal_kge.png",
-    7: "figure07_rmse_gain_vs_persistence.png",
-    8: "figure08_kge_gain_vs_persistence.png",
-    9: "figure09_daily_spatial_metrics.png",
+    9: "figure09_gridcell_temporal_rmse.png",
+    10: "figure10_gridcell_temporal_kge.png",
+    11: "figure11_rmse_gain_vs_persistence.png",
+    12: "figure12_kge_gain_vs_persistence.png",
+    13: "figure13_daily_spatial_metrics.png",
 }
 
 

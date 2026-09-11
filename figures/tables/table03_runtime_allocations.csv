@@ -1,0 +1,3 @@
+system,allocation,timed_repetitions,warmup,boundary
+ELM,1 CPU node; 20 MPI ranks,12,one per initialization and lead,after validated endpoint write
+SEED,1 A40; 8 CPU cores; batch 1,200,20 calls per model,after synchronized host-memory transfer

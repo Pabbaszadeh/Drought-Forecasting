@@ -21,7 +21,13 @@ def quantiles(values):
 def load_model(path):
     import tensorflow as tf
 
-    return tf.keras.models.load_model(path, compile=False, safe_mode=False)
+    from seed.training.historical import TakeLastTimestep, TileToHorizon
+
+    return tf.keras.models.load_model(
+        path, compile=False, safe_mode=False,
+        custom_objects={"TakeLastTimestep": TakeLastTimestep, "TileToHorizon": TileToHorizon,
+                        "Custom>TakeLastTimestep": TakeLastTimestep, "Custom>TileToHorizon": TileToHorizon},
+    )
 
 
 def main():
@@ -29,21 +35,30 @@ def main():
     parser.add_argument("--et-model", required=True, type=Path)
     parser.add_argument("--sm-model", required=True, type=Path)
     parser.add_argument("--input", required=True, type=Path, help="NPZ containing x")
+    parser.add_argument("--warmup-calls", type=int, default=20)
     parser.add_argument("--repetitions", type=int, default=200)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
+    if args.warmup_calls < 1 or args.repetitions < 1:
+        parser.error("warm-up calls and repetitions must be positive")
     with np.load(args.input, allow_pickle=False) as archive:
         inputs = np.asarray(archive["x"], dtype=np.float32)
     et_model = load_model(args.et_model)
     sm_model = load_model(args.sm_model)
-    et_model.predict(inputs, verbose=0)
-    sm_model.predict(inputs, verbose=0)
+    import tensorflow as tf
+
+    if inputs.shape[0] != 1:
+        parser.error("benchmark requires batch size 1")
+    inputs = tf.convert_to_tensor(inputs)
+    for _ in range(args.warmup_calls):
+        et_model(inputs, training=False).numpy()
+        sm_model(inputs, training=False).numpy()
     rows = []
     for repetition in range(args.repetitions):
         start = time.perf_counter()
-        et_model.predict(inputs, verbose=0)
+        et_model(inputs, training=False).numpy()
         after_et = time.perf_counter()
-        sm_model.predict(inputs, verbose=0)
+        sm_model(inputs, training=False).numpy()
         stop = time.perf_counter()
         rows.append(
             {

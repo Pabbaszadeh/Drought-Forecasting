@@ -1,0 +1,7 @@
+target,satellite,horizon_days,model_id,architecture,support_unit,N,temporal_supports,grid_cells,RMSE,KGE,mean_bias,Pearson_r
+ET,MODIS MOD16A2GF,7,001_base_7var_weekly_ARconvlstm_7d_low_lr_clip,autoregressive,model-cell-composite,585911,46,13118,0.7599685805837746,0.5198396672962879,0.3107437093619348,0.8360985940153958
+ET,MODIS MOD16A2GF,30,029_base_7var_monthly_Seq2seqconvlstm_30d_compact_1layer,seq2seq,model-cell-composite,585911,46,13118,0.7939072672303994,0.5354169906494416,0.3634003956911061,0.7964086178320641
+ET,MODIS MOD16A2GF,90,034_base_7var_seasonal_ARconvlstm_90d_compact_1layer,autoregressive,model-cell-composite,585911,46,13118,0.8322581164827743,0.4966780249857803,0.42938037616576163,0.7907048533352509
+SM,SMAP,7,007_base_7var_weekly_DEconvlstm_7d_low_lr_wd_hidden48,encdec,model-cell-day,1493009,328,6609,0.07286562269646238,0.4930295407058698,0.04467685549507556,0.6537290343958603
+SM,SMAP,30,024_base_7var_monthly_DEconvlstm_30d_compact_1layer,encdec,model-cell-day,1493009,328,6609,0.07742446857757042,0.4237729696208622,0.048190729853705504,0.6036791688350113
+SM,SMAP,90,037_base_7var_seasonal_DEconvlstm_90d_low_lr_wd_hidden48,encdec,model-cell-day,1493009,328,6609,0.0747084840037241,0.4340857014486228,0.04755324809384455,0.6435936082711093

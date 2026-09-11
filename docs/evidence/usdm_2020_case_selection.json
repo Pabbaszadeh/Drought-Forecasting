@@ -1,0 +1,559 @@
+{
+  "schema": "seed.usdm_2020.case_selection.v2",
+  "generated_at_utc": "2026-08-30T20:06:45.284871+00:00",
+  "status": "PASS",
+  "candidate_set": "all 52 official Tuesday USDM products from 7 January through 29 December 2020",
+  "selection_variable": "low-drought reference: USDM D1--D4 coverage only; representative drought case: USDM coverage eligibility plus three area-weighted ML--USDM agreement metrics",
+  "selection_rule": "retain the minimum cos(latitude)-weighted D1--D4 coverage Tuesday as the low-drought reference. Define substantial-drought candidates as the upper half (coverage greater than or equal to the 52-date median) of D1--D4 coverage. Require a candidate to strictly exceed 22 December 2020 in all-cell exact agreement, D0--D4-union exact agreement, and quadratic weighted kappa for ML--USDM. Among those dates, select the smallest mean ordinal rank of the same three metrics (all descending); break exact ties by higher kappa, union exact agreement, all-cell exact agreement, D1--D4 coverage, then earlier date. Map appearance is never inspected.",
+  "reason_for_d1_d4": "D0 is abnormally dry; official drought begins at D1",
+  "substantial_drought_threshold": {
+    "definition": "median 2020 Tuesday cos(latitude)-weighted USDM D1--D4 coverage",
+    "percent": 37.62281282920764,
+    "eligible_dates": 26
+  },
+  "prior_comparison_date": {
+    "date": "2020-12-22",
+    "candidate_agreement": {
+      "date": "2020-12-22",
+      "weekday": "Tuesday",
+      "source_filename": "usdm_20201222.json",
+      "source_sha256": "9227d34c771d3aca1e6ea999a113137673f16f6cfa346b81b2c396968b8e9cd5",
+      "directly_comparable": true,
+      "area_weighted_d0_d4_coverage_percent": 90.5203565236,
+      "area_weighted_d1_d4_coverage_percent": 83.0316047927,
+      "elm_usdm_all_cell_exact_agreement_percent": 25.1231144236,
+      "elm_usdm_drought_union_exact_agreement_percent": 17.7803809881,
+      "elm_usdm_quadratic_weighted_kappa": 0.3976039914,
+      "ml_usdm_all_cell_exact_agreement_percent": 13.8600507756,
+      "ml_usdm_drought_union_exact_agreement_percent": 5.9121518222,
+      "ml_usdm_quadratic_weighted_kappa": 0.0687084157,
+      "n_common_grid_cells": 11271,
+      "substantial_drought_eligible": true,
+      "rank_ml_usdm_all_cell_exact_agreement_percent": 20.0,
+      "rank_ml_usdm_drought_union_exact_agreement_percent": 18.0,
+      "rank_ml_usdm_quadratic_weighted_kappa": 12.0,
+      "mean_ml_usdm_agreement_rank": 16.6666666667,
+      "strictly_improves_prior_date_all_three_ml_usdm_metrics": false,
+      "selected_role": ""
+    }
+  },
+  "selected_cases": [
+    {
+      "date": "2020-10-13",
+      "weekday": "Tuesday",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201013.json",
+      "source_filename": "usdm_20201013.json",
+      "source_size_bytes": 17267118,
+      "source_mtime_utc": "2026-08-30T18:41:28.939728+00:00",
+      "source_sha256": "263c2debc772e99e4afbccd480e07db50f3fd50778abad8d405daae918abc48d",
+      "area_weighted_d0_d4_coverage_percent": 78.69267193951343,
+      "area_weighted_d1_d4_coverage_percent": 58.76326715875504,
+      "area_weighted_d2_d4_coverage_percent": 43.2018017077766,
+      "area_weighted_mean_category": 2.023048958437267,
+      "selected_role": "Representative drought case",
+      "candidate_agreement": {
+        "date": "2020-10-13",
+        "weekday": "Tuesday",
+        "source_filename": "usdm_20201013.json",
+        "source_sha256": "263c2debc772e99e4afbccd480e07db50f3fd50778abad8d405daae918abc48d",
+        "directly_comparable": true,
+        "area_weighted_d0_d4_coverage_percent": 78.6926719395,
+        "area_weighted_d1_d4_coverage_percent": 58.7632671588,
+        "elm_usdm_all_cell_exact_agreement_percent": 20.2799667945,
+        "elm_usdm_drought_union_exact_agreement_percent": 16.2789999203,
+        "elm_usdm_quadratic_weighted_kappa": 0.246161375,
+        "ml_usdm_all_cell_exact_agreement_percent": 34.6222377029,
+        "ml_usdm_drought_union_exact_agreement_percent": 18.8528958241,
+        "ml_usdm_quadratic_weighted_kappa": 0.4481470248,
+        "n_common_grid_cells": 11271,
+        "substantial_drought_eligible": true,
+        "rank_ml_usdm_all_cell_exact_agreement_percent": 2.0,
+        "rank_ml_usdm_drought_union_exact_agreement_percent": 2.0,
+        "rank_ml_usdm_quadratic_weighted_kappa": 1.0,
+        "mean_ml_usdm_agreement_rank": 1.6666666667,
+        "strictly_improves_prior_date_all_three_ml_usdm_metrics": true,
+        "selected_role": "Representative drought case"
+      },
+      "local_source": {
+        "path": "manuscript_figures/results/usdm_elm_emulator_validation_2020/data/usdm/usdm_20201013.json",
+        "size_bytes": 17267118,
+        "mtime_utc": "2026-08-30T18:41:28.939728+00:00",
+        "sha256": "263c2debc772e99e4afbccd480e07db50f3fd50778abad8d405daae918abc48d"
+      }
+    },
+    {
+      "date": "2020-04-14",
+      "weekday": "Tuesday",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200414.json",
+      "source_filename": "usdm_20200414.json",
+      "source_size_bytes": 7588549,
+      "source_mtime_utc": "2026-08-30T18:41:05.313848+00:00",
+      "source_sha256": "e695972c3436b5885d7b561f2f086ce99818004421805a39b32d61b100c127c5",
+      "area_weighted_d0_d4_coverage_percent": 21.79343546491819,
+      "area_weighted_d1_d4_coverage_percent": 14.00658047105868,
+      "area_weighted_d2_d4_coverage_percent": 5.919439633683288,
+      "area_weighted_mean_category": 0.4241912923165631,
+      "selected_role": "Low-drought reference",
+      "candidate_agreement": {
+        "date": "2020-04-14",
+        "weekday": "Tuesday",
+        "source_filename": "usdm_20200414.json",
+        "source_sha256": "e695972c3436b5885d7b561f2f086ce99818004421805a39b32d61b100c127c5",
+        "directly_comparable": true,
+        "area_weighted_d0_d4_coverage_percent": 21.7934354649,
+        "area_weighted_d1_d4_coverage_percent": 14.0065804711,
+        "elm_usdm_all_cell_exact_agreement_percent": 47.5507949828,
+        "elm_usdm_drought_union_exact_agreement_percent": 8.4702228211,
+        "elm_usdm_quadratic_weighted_kappa": 0.2794317468,
+        "ml_usdm_all_cell_exact_agreement_percent": 64.4682946607,
+        "ml_usdm_drought_union_exact_agreement_percent": 4.7362207884,
+        "ml_usdm_quadratic_weighted_kappa": 0.0584087542,
+        "n_common_grid_cells": 11271,
+        "substantial_drought_eligible": false,
+        "rank_ml_usdm_all_cell_exact_agreement_percent": null,
+        "rank_ml_usdm_drought_union_exact_agreement_percent": null,
+        "rank_ml_usdm_quadratic_weighted_kappa": null,
+        "mean_ml_usdm_agreement_rank": null,
+        "strictly_improves_prior_date_all_three_ml_usdm_metrics": false,
+        "selected_role": "Low-drought reference"
+      },
+      "local_source": {
+        "path": "manuscript_figures/results/usdm_elm_emulator_validation_2020/data/usdm/usdm_20200414.json",
+        "size_bytes": 7588549,
+        "mtime_utc": "2026-08-30T18:41:05.313848+00:00",
+        "sha256": "e695972c3436b5885d7b561f2f086ce99818004421805a39b32d61b100c127c5"
+      }
+    }
+  ],
+  "weekly_coverage_table": {
+    "path": "manuscript_figures/results/usdm_elm_emulator_validation_2020/data/usdm_2020_weekly_drought_coverage.csv",
+    "size_bytes": 14860,
+    "mtime_utc": "2026-08-30T20:06:45.285496+00:00",
+    "sha256": "b08a8366fd57184227507ced49d08c3adcb37272936089f66407bc14452e513a"
+  },
+  "candidate_agreement_table": {
+    "path": "manuscript_figures/results/usdm_elm_emulator_validation_2020/data/usdm_2020_ml_usdm_candidate_metrics.csv",
+    "size_bytes": 15068,
+    "mtime_utc": "2026-08-30T20:06:44.950516+00:00",
+    "sha256": "14f896cec4306c4ba5e5201a1ff65267620784b028b13bae81b4478cd5bd7c05"
+  },
+  "candidate_sources": [
+    {
+      "date": "2020-01-07",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200107.json",
+      "source_filename": "usdm_20200107.json",
+      "source_size_bytes": 13088433,
+      "source_mtime_utc": "2026-08-30T18:40:53.472908+00:00",
+      "source_sha256": "e85931917f3f31fd28c47c5ec5f25d40ee273515a67c6396e969d927530ce9d9"
+    },
+    {
+      "date": "2020-01-14",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200114.json",
+      "source_filename": "usdm_20200114.json",
+      "source_size_bytes": 11185112,
+      "source_mtime_utc": "2026-08-30T18:40:54.289904+00:00",
+      "source_sha256": "9ed7e69dd5e17021a04f97074b8863cfddfe8a102bea3d7108b3ea5892cb920c"
+    },
+    {
+      "date": "2020-01-21",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200121.json",
+      "source_filename": "usdm_20200121.json",
+      "source_size_bytes": 14316341,
+      "source_mtime_utc": "2026-08-30T18:40:55.219900+00:00",
+      "source_sha256": "02220690e1d615396b12a8b81cd543f4c1ded372308b3397f6100a589ef95875"
+    },
+    {
+      "date": "2020-01-28",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200128.json",
+      "source_filename": "usdm_20200128.json",
+      "source_size_bytes": 15790642,
+      "source_mtime_utc": "2026-08-30T18:40:56.153895+00:00",
+      "source_sha256": "392444e684d5b777307702d75241cc44c985cc45d26982d2b0a89253225411c5"
+    },
+    {
+      "date": "2020-02-04",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200204.json",
+      "source_filename": "usdm_20200204.json",
+      "source_size_bytes": 14996091,
+      "source_mtime_utc": "2026-08-30T18:40:57.413888+00:00",
+      "source_sha256": "1092d3fe4432d4fc267922e6147c98809e9b6e248ebece0ef1f087c88235fefd"
+    },
+    {
+      "date": "2020-02-11",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200211.json",
+      "source_filename": "usdm_20200211.json",
+      "source_size_bytes": 13156005,
+      "source_mtime_utc": "2026-08-30T18:40:58.321884+00:00",
+      "source_sha256": "9113ee0d79c63c31685873a0f3d665785f2706b813197981b2f8876d87a7c2f4"
+    },
+    {
+      "date": "2020-02-18",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200218.json",
+      "source_filename": "usdm_20200218.json",
+      "source_size_bytes": 13399338,
+      "source_mtime_utc": "2026-08-30T18:40:59.255879+00:00",
+      "source_sha256": "3e01f49951991a6a7174a19117b6a783554c99bd5ae749cc9736427926b3a8c8"
+    },
+    {
+      "date": "2020-02-25",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200225.json",
+      "source_filename": "usdm_20200225.json",
+      "source_size_bytes": 12232732,
+      "source_mtime_utc": "2026-08-30T18:41:00.073875+00:00",
+      "source_sha256": "28a06a55f1b2bd866095e39234fa51d96510d0028b29725ad9381a47333b8b81"
+    },
+    {
+      "date": "2020-03-03",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200303.json",
+      "source_filename": "usdm_20200303.json",
+      "source_size_bytes": 12496583,
+      "source_mtime_utc": "2026-08-30T18:41:00.913871+00:00",
+      "source_sha256": "78d8ef40bcd01b19f85919274ed9435935c5849bde8ae9daa91dbefc9aa0385c"
+    },
+    {
+      "date": "2020-03-10",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200310.json",
+      "source_filename": "usdm_20200310.json",
+      "source_size_bytes": 5813069,
+      "source_mtime_utc": "2026-08-30T18:41:01.619867+00:00",
+      "source_sha256": "1c48baf5ac2f261c02b0654f321781dcae924eac07e90413a4570c6d334da4d5"
+    },
+    {
+      "date": "2020-03-17",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200317.json",
+      "source_filename": "usdm_20200317.json",
+      "source_size_bytes": 8667345,
+      "source_mtime_utc": "2026-08-30T18:41:02.317863+00:00",
+      "source_sha256": "58c8919a8c9d8bcd38fc659f03ae602c1b832a01d908a5ac6db74b581bdd382c"
+    },
+    {
+      "date": "2020-03-24",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200324.json",
+      "source_filename": "usdm_20200324.json",
+      "source_size_bytes": 8809703,
+      "source_mtime_utc": "2026-08-30T18:41:03.074860+00:00",
+      "source_sha256": "67a2fd8d03a34e240149dc2c3ba1e0cac4d2e8612a21692131de87e38e4a6195"
+    },
+    {
+      "date": "2020-03-31",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200331.json",
+      "source_filename": "usdm_20200331.json",
+      "source_size_bytes": 7758528,
+      "source_mtime_utc": "2026-08-30T18:41:03.874856+00:00",
+      "source_sha256": "df4b86f923f9a2b40d6d18fe0112cacd251206535aa96469f969605f04251afa"
+    },
+    {
+      "date": "2020-04-07",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200407.json",
+      "source_filename": "usdm_20200407.json",
+      "source_size_bytes": 7347685,
+      "source_mtime_utc": "2026-08-30T18:41:04.629852+00:00",
+      "source_sha256": "5a69c490d55a6eb84f6c3f2e210270c51328d393f5a8286965dfe2b664b2fce4"
+    },
+    {
+      "date": "2020-04-14",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200414.json",
+      "source_filename": "usdm_20200414.json",
+      "source_size_bytes": 7588549,
+      "source_mtime_utc": "2026-08-30T18:41:05.313848+00:00",
+      "source_sha256": "e695972c3436b5885d7b561f2f086ce99818004421805a39b32d61b100c127c5"
+    },
+    {
+      "date": "2020-04-21",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200421.json",
+      "source_filename": "usdm_20200421.json",
+      "source_size_bytes": 8140835,
+      "source_mtime_utc": "2026-08-30T18:41:06.057844+00:00",
+      "source_sha256": "cf617644196bc8d027238a3afc0decdc0258ec9b0bb6a9a8964aeef8b43cb310"
+    },
+    {
+      "date": "2020-04-28",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200428.json",
+      "source_filename": "usdm_20200428.json",
+      "source_size_bytes": 8290011,
+      "source_mtime_utc": "2026-08-30T18:41:06.796841+00:00",
+      "source_sha256": "64ed6ec2b05fa6f0e9516ec7ad00cac8cd4466c68ceaacb98516f05a2b58895f"
+    },
+    {
+      "date": "2020-05-05",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200505.json",
+      "source_filename": "usdm_20200505.json",
+      "source_size_bytes": 7955055,
+      "source_mtime_utc": "2026-08-30T18:41:07.571837+00:00",
+      "source_sha256": "0fb78888d6635090c4c92153dc175e17be0b35654a0134331c6cd933ff7c63b9"
+    },
+    {
+      "date": "2020-05-12",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200512.json",
+      "source_filename": "usdm_20200512.json",
+      "source_size_bytes": 8850901,
+      "source_mtime_utc": "2026-08-30T18:41:09.136829+00:00",
+      "source_sha256": "ef0b593a1f5ed37b51cf4e4485bd0c10a4e85ab909a0d372723529bc6ba5b9c6"
+    },
+    {
+      "date": "2020-05-19",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200519.json",
+      "source_filename": "usdm_20200519.json",
+      "source_size_bytes": 11797552,
+      "source_mtime_utc": "2026-08-30T18:41:09.937825+00:00",
+      "source_sha256": "a89128667708ec2405f26d41a190f95e1d1125c9a2d1308cfb51f5af01461e32"
+    },
+    {
+      "date": "2020-05-26",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200526.json",
+      "source_filename": "usdm_20200526.json",
+      "source_size_bytes": 11481270,
+      "source_mtime_utc": "2026-08-30T18:41:10.828820+00:00",
+      "source_sha256": "9fc64596029787eb4a04a81f97732efc83d85a84efeacb14dbfe02a59c46748e"
+    },
+    {
+      "date": "2020-06-02",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200602.json",
+      "source_filename": "usdm_20200602.json",
+      "source_size_bytes": 10828557,
+      "source_mtime_utc": "2026-08-30T18:41:11.631816+00:00",
+      "source_sha256": "9a8ef097c80b5e37547307ad6c06c7cb7711e724de802e2fa44c210ae3933f61"
+    },
+    {
+      "date": "2020-06-09",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200609.json",
+      "source_filename": "usdm_20200609.json",
+      "source_size_bytes": 11096785,
+      "source_mtime_utc": "2026-08-30T18:41:12.547812+00:00",
+      "source_sha256": "3f5ca62bd352bf19c8ac287d5c9f17d12c0d2c1fe6fff37f51050631fe0bccc2"
+    },
+    {
+      "date": "2020-06-16",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200616.json",
+      "source_filename": "usdm_20200616.json",
+      "source_size_bytes": 11195636,
+      "source_mtime_utc": "2026-08-30T18:41:13.404807+00:00",
+      "source_sha256": "edc59a1e93154034b2b26e4b1b61fa18fef0b02d2af4990aa421a2dfef007753"
+    },
+    {
+      "date": "2020-06-23",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200623.json",
+      "source_filename": "usdm_20200623.json",
+      "source_size_bytes": 11310585,
+      "source_mtime_utc": "2026-08-30T18:41:14.210803+00:00",
+      "source_sha256": "94652c04cb6d5f07032f9c0fce7c8714638a054473210a717940d9cc1cea8463"
+    },
+    {
+      "date": "2020-06-30",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200630.json",
+      "source_filename": "usdm_20200630.json",
+      "source_size_bytes": 11978964,
+      "source_mtime_utc": "2026-08-30T18:41:15.064799+00:00",
+      "source_sha256": "caa90a6f08662eee1d7f7f72c03d11b24c6ba3b298535bad77eba6fa2f377bf0"
+    },
+    {
+      "date": "2020-07-07",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200707.json",
+      "source_filename": "usdm_20200707.json",
+      "source_size_bytes": 16608534,
+      "source_mtime_utc": "2026-08-30T18:41:16.007794+00:00",
+      "source_sha256": "144f143a695c498320e3264ace5dc49bf87c6b70d2510987ab219da72c6a84ee"
+    },
+    {
+      "date": "2020-07-14",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200714.json",
+      "source_filename": "usdm_20200714.json",
+      "source_size_bytes": 17675649,
+      "source_mtime_utc": "2026-08-30T18:41:16.902789+00:00",
+      "source_sha256": "97f0d00947170b2798d68386374b14bd59424dbd2e192e674dd5d691d4ff83fa"
+    },
+    {
+      "date": "2020-07-21",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200721.json",
+      "source_filename": "usdm_20200721.json",
+      "source_size_bytes": 18551083,
+      "source_mtime_utc": "2026-08-30T18:41:17.834785+00:00",
+      "source_sha256": "94353e6e6c34e58ac50e88a7780a11619a11ea9d47899d20791296691bd04b09"
+    },
+    {
+      "date": "2020-07-28",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200728.json",
+      "source_filename": "usdm_20200728.json",
+      "source_size_bytes": 17753420,
+      "source_mtime_utc": "2026-08-30T18:41:18.773780+00:00",
+      "source_sha256": "84f3347ec8d402338736829f7d4f79d097de6f28d81428cff8f376a829df00e3"
+    },
+    {
+      "date": "2020-08-04",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200804.json",
+      "source_filename": "usdm_20200804.json",
+      "source_size_bytes": 16293411,
+      "source_mtime_utc": "2026-08-30T18:41:19.664775+00:00",
+      "source_sha256": "7dcbd7a615f20fea65a20394e1ce274a6804dd83412c5e76806893fe0b8e90ca"
+    },
+    {
+      "date": "2020-08-11",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200811.json",
+      "source_filename": "usdm_20200811.json",
+      "source_size_bytes": 15592303,
+      "source_mtime_utc": "2026-08-30T18:41:20.524771+00:00",
+      "source_sha256": "e462a4c8286827eb26aeb9cb9dc24a98ca2361538474035be2f2c0c537d89aa3"
+    },
+    {
+      "date": "2020-08-18",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200818.json",
+      "source_filename": "usdm_20200818.json",
+      "source_size_bytes": 16260355,
+      "source_mtime_utc": "2026-08-30T18:41:21.429766+00:00",
+      "source_sha256": "409ccd60299c3230dc5c59d8f23b9356eedf6df9da0e3593a988a25d7a54f3ab"
+    },
+    {
+      "date": "2020-08-25",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200825.json",
+      "source_filename": "usdm_20200825.json",
+      "source_size_bytes": 16692319,
+      "source_mtime_utc": "2026-08-30T18:41:22.364762+00:00",
+      "source_sha256": "78611297f7a224b9d9efd6b826cc718e254dd4b09434f1bd1fdf6016fa0f07dc"
+    },
+    {
+      "date": "2020-09-01",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200901.json",
+      "source_filename": "usdm_20200901.json",
+      "source_size_bytes": 18483442,
+      "source_mtime_utc": "2026-08-30T18:41:23.305757+00:00",
+      "source_sha256": "13ac4be576c8c1388f700372d61ba1a95d5827cb04e8985df8570b385e401601"
+    },
+    {
+      "date": "2020-09-08",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200908.json",
+      "source_filename": "usdm_20200908.json",
+      "source_size_bytes": 18239526,
+      "source_mtime_utc": "2026-08-30T18:41:24.152753+00:00",
+      "source_sha256": "0783968067f68e22cb309844082487beeb645a3d0a25dcdaa3ed03fe32d3a9c5"
+    },
+    {
+      "date": "2020-09-15",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200915.json",
+      "source_filename": "usdm_20200915.json",
+      "source_size_bytes": 18474724,
+      "source_mtime_utc": "2026-08-30T18:41:25.169748+00:00",
+      "source_sha256": "6e7d9b1dc293f2c9e9848fd5b624f7a4756bdf5a4a0c8e94fa824eb7a0a644c5"
+    },
+    {
+      "date": "2020-09-22",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200922.json",
+      "source_filename": "usdm_20200922.json",
+      "source_size_bytes": 18566210,
+      "source_mtime_utc": "2026-08-30T18:41:26.112743+00:00",
+      "source_sha256": "e146c4917a90201a6257613932429e53b21646513779cc9e33ebb5f131718755"
+    },
+    {
+      "date": "2020-09-29",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20200929.json",
+      "source_filename": "usdm_20200929.json",
+      "source_size_bytes": 17638183,
+      "source_mtime_utc": "2026-08-30T18:41:26.993738+00:00",
+      "source_sha256": "f1f94a791d7eed8ffd1bd2973768d07a5bdd9a490648ed3cbf1f50cc1b6e4154"
+    },
+    {
+      "date": "2020-10-06",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201006.json",
+      "source_filename": "usdm_20201006.json",
+      "source_size_bytes": 17414230,
+      "source_mtime_utc": "2026-08-30T18:41:27.968733+00:00",
+      "source_sha256": "54f1f0ea1c423ef59336ee7a1ce8fd0265360393714ab96fa681cef514de6726"
+    },
+    {
+      "date": "2020-10-13",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201013.json",
+      "source_filename": "usdm_20201013.json",
+      "source_size_bytes": 17267118,
+      "source_mtime_utc": "2026-08-30T18:41:28.939728+00:00",
+      "source_sha256": "263c2debc772e99e4afbccd480e07db50f3fd50778abad8d405daae918abc48d"
+    },
+    {
+      "date": "2020-10-20",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201020.json",
+      "source_filename": "usdm_20201020.json",
+      "source_size_bytes": 17353873,
+      "source_mtime_utc": "2026-08-30T18:41:30.033723+00:00",
+      "source_sha256": "ea843ec78f33acd19852189672700c586268b7b8426f436c6e66c03fa30c2d4f"
+    },
+    {
+      "date": "2020-10-27",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201027.json",
+      "source_filename": "usdm_20201027.json",
+      "source_size_bytes": 18123503,
+      "source_mtime_utc": "2026-08-30T18:41:30.921718+00:00",
+      "source_sha256": "12a2fa22a254f9ebc269ba5b984a9aeb68180ce9b35bb17d53e86ab271023d9c"
+    },
+    {
+      "date": "2020-11-03",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201103.json",
+      "source_filename": "usdm_20201103.json",
+      "source_size_bytes": 16970707,
+      "source_mtime_utc": "2026-08-30T18:41:31.963713+00:00",
+      "source_sha256": "2b8d7efa653a21cb3b6edf2c57678455fc18d64403d77641a690f909e00de314"
+    },
+    {
+      "date": "2020-11-10",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201110.json",
+      "source_filename": "usdm_20201110.json",
+      "source_size_bytes": 16281454,
+      "source_mtime_utc": "2026-08-30T18:41:32.941708+00:00",
+      "source_sha256": "210c42911e2efebb615852e256aa23ceefbf74d36637cd0eb1999e45e2cc9471"
+    },
+    {
+      "date": "2020-11-17",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201117.json",
+      "source_filename": "usdm_20201117.json",
+      "source_size_bytes": 16245335,
+      "source_mtime_utc": "2026-08-30T18:41:33.911703+00:00",
+      "source_sha256": "060841b6896e84adb806d4ce93ca3024972ee9651c7258f5f020a28d128afd63"
+    },
+    {
+      "date": "2020-11-24",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201124.json",
+      "source_filename": "usdm_20201124.json",
+      "source_size_bytes": 17264781,
+      "source_mtime_utc": "2026-08-30T18:41:34.760699+00:00",
+      "source_sha256": "8f328acc1ca9e7f3a90413e2ce2ea0c3cb68d84163f54d71efc26ee91199a2f8"
+    },
+    {
+      "date": "2020-12-01",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201201.json",
+      "source_filename": "usdm_20201201.json",
+      "source_size_bytes": 15461460,
+      "source_mtime_utc": "2026-08-30T18:41:35.604695+00:00",
+      "source_sha256": "8d88f3506d903f1f6cc86211a478a42ad053eb3b440ff4c88fab18c9cffcc5bc"
+    },
+    {
+      "date": "2020-12-08",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201208.json",
+      "source_filename": "usdm_20201208.json",
+      "source_size_bytes": 14069092,
+      "source_mtime_utc": "2026-08-30T18:41:36.445690+00:00",
+      "source_sha256": "90e709042102ead89701c1633f5ef4beec04f03f9312a0c5a74afbdefd645a15"
+    },
+    {
+      "date": "2020-12-15",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201215.json",
+      "source_filename": "usdm_20201215.json",
+      "source_size_bytes": 12138571,
+      "source_mtime_utc": "2026-08-30T18:41:37.290686+00:00",
+      "source_sha256": "cc9633596ee414beabbc6e81f049636c5026ddca3b50688c02dcb22a28a23e99"
+    },
+    {
+      "date": "2020-12-22",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201222.json",
+      "source_filename": "usdm_20201222.json",
+      "source_size_bytes": 11978727,
+      "source_mtime_utc": "2026-08-30T18:41:38.056682+00:00",
+      "source_sha256": "9227d34c771d3aca1e6ea999a113137673f16f6cfa346b81b2c396968b8e9cd5"
+    },
+    {
+      "date": "2020-12-29",
+      "official_url": "https://droughtmonitor.unl.edu/data/json/usdm_20201229.json",
+      "source_filename": "usdm_20201229.json",
+      "source_size_bytes": 10137975,
+      "source_mtime_utc": "2026-08-30T18:41:38.860678+00:00",
+      "source_sha256": "af3a436f72111b44d0a73c5a764c9134dc9bb4be24c0e824f32da0f04402b5af"
+    }
+  ],
+  "limitation": "The case is an explicitly selected illustration, not an independent full-year validation summary. The minimum-coverage Tuesday is a low-drought reference, not a domain-wide drought-free state."
+}

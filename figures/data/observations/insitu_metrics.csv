@@ -1,0 +1,7 @@
+target,horizon_days,model_id,architecture,N,source_stations,grid_cells,RMSE,KGE,mean_bias,Pearson_r
+ET,7,001_base_7var_weekly_ARconvlstm_7d_low_lr_clip,autoregressive,4167,14,12,1.4332066,0.53215502,-0.30532145,0.61295762
+ET,30,029_base_7var_monthly_Seq2seqconvlstm_30d_compact_1layer,seq2seq,4167,14,12,1.4002458,0.50845419,-0.28346309,0.61692593
+ET,90,034_base_7var_seasonal_ARconvlstm_90d_compact_1layer,autoregressive,4167,14,12,1.4270639,0.49514399,-0.16792898,0.5855138
+SM,7,007_base_7var_weekly_DEconvlstm_7d_low_lr_wd_hidden48,encdec,6466,20,20,0.078519935,0.45102739,0.027072543,0.63424324
+SM,30,024_base_7var_monthly_DEconvlstm_30d_compact_1layer,encdec,6466,20,20,0.084960728,0.34698042,0.033076121,0.57129326
+SM,90,037_base_7var_seasonal_DEconvlstm_90d_low_lr_wd_hidden48,encdec,6466,20,20,0.083539658,0.33455943,0.033987745,0.607445

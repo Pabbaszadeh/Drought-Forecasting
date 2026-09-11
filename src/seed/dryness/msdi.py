@@ -81,10 +81,13 @@ def drought_score(z_et, z_sm, tau=COPULA_TAU):
     v = np.clip(norm.cdf(z_sm[valid]), EPSILON, 1.0 - EPSILON)
     theta = _clayton_theta(tau)
     joint = np.power(np.maximum(u ** (-theta) + v ** (-theta) - 1.0, 1e-12), -1.0 / theta)
-    joint = np.clip(joint, EPSILON, 1.0 - EPSILON)
+    joint = np.clip(joint, EPSILON, 1.0 - EPSILON).astype(np.float32).astype(np.float64)
     kendall = joint * (1.0 + 1.0 / theta) - joint ** (theta + 1.0) / theta
-    standardized = norm.ppf(np.clip(kendall, EPSILON, 1.0 - EPSILON))
-    result[valid] = norm.cdf(-standardized).astype(np.float32)
+    kendall = np.clip(kendall, EPSILON, 1.0 - EPSILON).astype(np.float32).astype(np.float64)
+    standardized = norm.ppf(np.clip(kendall, EPSILON, 1.0 - EPSILON)).astype(np.float32).astype(np.float64)
+    # Retain the float32 stages used by the published analysis.
+    probability = norm.cdf(-standardized).astype(np.float32)
+    result[valid] = np.clip(1.0 - np.power(1.0 - probability, 1.0), 0.0, 1.0)
     return result
 
 
@@ -95,3 +98,10 @@ def dryness_category(score):
     for threshold, category in ((0.70, 1), (0.80, 2), (0.90, 3), (0.95, 4), (0.98, 5)):
         categories[score >= threshold] = category
     return categories
+
+
+def score_fields(et, sm, dayofyear, mean, scale, sample_count):
+    """Score paired ET/SM fields against training climatology."""
+    z_et = standardize(et, dayofyear, mean[..., 0], scale[..., 0], sample_count[..., 0])
+    z_sm = standardize(sm, dayofyear, mean[..., 1], scale[..., 1], sample_count[..., 1])
+    return drought_score(z_et, z_sm)

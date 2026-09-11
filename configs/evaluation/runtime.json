@@ -3,10 +3,22 @@
     "version": "E3SM 3.0.2",
     "commit": "4412b3a229320d91d4a7d66752e0774a85f14109",
     "compset": "IELM",
-    "grid": [140, 93],
+    "grid": [
+      140,
+      93
+    ],
     "timestep_seconds": 1800,
-    "initialization_dates": ["2019-01-01", "2019-04-01", "2019-07-01", "2019-10-01"],
-    "lead_days": [7, 30, 90],
+    "initialization_dates": [
+      "2019-01-01",
+      "2019-04-01",
+      "2019-07-01",
+      "2019-10-01"
+    ],
+    "lead_days": [
+      7,
+      30,
+      90
+    ],
     "warmup_repetitions": 1,
     "timed_repetitions": 3,
     "timing_start": "immediately before srun",
@@ -19,9 +31,14 @@
     "gpu": "NVIDIA A40",
     "batch_size": 1,
     "supporting_cpu_cores": 8,
-    "warmup_calls": 1,
+    "warmup_calls": 20,
     "timed_repetitions": 200,
     "pair_order": "ET then SM",
-    "timing_excludes": ["input preparation", "model loading", "first-call tracing"]
+    "timing_excludes": [
+      "input preparation",
+      "model loading",
+      "first-call tracing"
+    ],
+    "timing_stop": "after synchronized host-memory transfer"
   }
 }

@@ -1,0 +1,418 @@
+{
+  "schema": "seed.insitu_prediction_density_2019.v2",
+  "generated_at_utc": "2026-08-11T01:43:27.580802+00:00",
+  "evaluation_period": [
+    "2019-01-01",
+    "2019-12-31"
+  ],
+  "evaluation_role": "external observation-source evaluation; the six models were selected on 2019 ELM validation metrics, while AmeriFlux and SCAN observations were not used for selection",
+  "limitations": [
+    "2019 is the ELM validation/model-selection year, so this is an external observation-source benchmark rather than an untouched temporal holdout.",
+    "Point-scale tower and probe observations are compared with 0.125-degree grid-cell predictions.",
+    "Grid-cell-day pairs are serially correlated and are not statistically independent samples; no uncertainty interval is claimed.",
+    "SCAN SMS.I-1 is an instantaneous daily record, whereas the SEED endpoint is daily.",
+    "SCAN time-of-day is unavailable and station dates are local, so exact-date pairing cannot resolve a possible daily-boundary mismatch.",
+    "Visible horizontal prediction bands are raw model output; no smoothing or interpolation is applied."
+  ],
+  "prediction_semantics": "one endpoint grid map at lead day K, paired by target date",
+  "spatial_pairing": {
+    "method": "nearest SEED grid-cell center by great-circle distance, followed by a mean of co-located observations within each grid-cell/date",
+    "weighting_unit": "one paired value per SEED grid-cell/date; co-located towers are not double-weighted",
+    "maximum_allowed_distance_km": 20.0,
+    "maximum_actual_distance_km": 7.514397914437803,
+    "mean_actual_distance_km": 4.756243129306351,
+    "mapping_csv": "insitu_validation_2019/data/station_to_seed_grid_mapping.csv"
+  },
+  "observations": {
+    "ET": {
+      "source_files": [
+        "US-ARM_LE_CORR_daily_QC1.csv",
+        "US-GLE_LE_CORR_daily_QC1.csv",
+        "US-Jo1_LE_CORR_daily_QC1.csv",
+        "US-Jo2_LE_CORR_daily_QC1.csv",
+        "US-KFS_LE_CORR_daily_QC1.csv",
+        "US-KLS_LE_CORR_daily_QC1.csv",
+        "US-xAE_LE_CORR_daily_QC1.csv",
+        "US-xCP_LE_CORR_daily_QC1.csv",
+        "US-xJR_LE_CORR_daily_QC1.csv",
+        "US-xKA_LE_CORR_daily_QC1.csv",
+        "US-xKZ_LE_CORR_daily_QC1.csv",
+        "US-xRM_LE_CORR_daily_QC1.csv",
+        "US-xSL_LE_CORR_daily_QC1.csv",
+        "US-xUK_LE_CORR_daily_QC1.csv"
+      ],
+      "stations": 14,
+      "station_days": 4778,
+      "date_min": "2019-01-01",
+      "date_max": "2019-12-31",
+      "conversion": "ET [mm/day] = daily corrected latent heat [W/m2] * 86400 / 2.45e6",
+      "qc": {
+        "missing_rule": "non-numeric values and sentinels <= -9000 excluded",
+        "negative_rule": "negative converted ET set to zero to match the nonnegative SEED ET target",
+        "negative_values_clamped": 188,
+        "retained_exact_zero_values": 188,
+        "upper_rule": "converted ET > 15 mm/day excluded as physically implausible daily values",
+        "upper_qc_excluded": 1,
+        "upper_qc_exclusions": [
+          {
+            "station_id": "xKA",
+            "date": "2019-07-22",
+            "latent_heat_W_m-2": 808.9215,
+            "converted_ET_mm_day-1": 28.526864326530617
+          }
+        ]
+      }
+    },
+    "SM": {
+      "source_files": [
+        "2006/SM_2006.xlsx",
+        "2015/SM_2015.xlsx",
+        "2017/SM_2017.xlsx",
+        "2018/SM_2018.xlsx",
+        "2022/SM_2022.xlsx",
+        "2092/SM_2092.xlsx",
+        "2093/SM_2093.xlsx",
+        "2104/SM_2104.xlsx",
+        "2105/SM_2105.xlsx",
+        "2106/SM_2106.xlsx",
+        "2107/SM_2107.xlsx",
+        "2108/SM_2108.xlsx",
+        "2111/SM_2111.xlsx",
+        "2197/SM_2197.xlsx",
+        "2199/SM_2199.xlsx",
+        "2200/SM_2200.xlsx",
+        "2201/SM_2201.xlsx",
+        "2202/SM_2202.xlsx",
+        "2203/SM_2203.xlsx",
+        "2204/SM_2204.xlsx"
+      ],
+      "stations": 20,
+      "station_days": 6466,
+      "date_min": "2019-01-01",
+      "date_max": "2019-12-31",
+      "sensor": "curated SM_2inch (source SMS.I-1:-2; 2-inch/5.08-cm volumetric soil moisture probe)",
+      "depth_match": "2-inch probe is the closest available SCAN depth to the SEED/ELM ~6.23-cm target layer",
+      "conversion": "curated workbook values are already converted from percent to m3/m3",
+      "temporal_support_caveat": "source SMS.I-1 is an instantaneous daily entry, compared here with the daily SEED endpoint",
+      "qc": {
+        "source": "one curated SM_<station>.xlsx workbook per station",
+        "valid_range": "0 to 1 m3/m3 inclusive",
+        "blank_or_invalid_dates_excluded": 475,
+        "duplicate_rows_collapsed_by_finite_date_mean": 19,
+        "retained_exact_zero_values": 0,
+        "upstream_curation_note": "curated workbooks contain no exact-zero 2019 values; raw yearly CSV zeros are blank in the curated series",
+        "raw_2019_zero_values_blank_in_curated_workbooks": {
+          "2006": 39,
+          "2111": 42
+        },
+        "fallback_depths_used": false
+      }
+    }
+  },
+  "inputs": {
+    "AmeriFlux_ET.zip": {
+      "path": "AmeriFlux_ET.zip",
+      "bytes": 556174,
+      "sha256": "d9d8ccea8ff167975e837b09482eee910a1458d7d5f3c04400b0c55d71ce3b8c"
+    },
+    "SCAN_SM.zip": {
+      "path": "SCAN_SM.zip",
+      "bytes": 5090572,
+      "sha256": "68cd918c171f09420f0a74424f10670c1c756c2fad53145c7d44418a3e65a5e8"
+    },
+    "selection_manifest": {
+      "path": "independent_holdout_2020/data/selected_models_2019_locked_base_only.json",
+      "schema": "seed.independent_test.selected_models_2019_locked.v2",
+      "status": "LOCKED_BEFORE_2020_INFERENCE",
+      "sha256": "7aa520837e4ae0fddf9036f424a6df5ed1249cf6835d03e5c79e6112f5af5662"
+    },
+    "generator": {
+      "path": "insitu_validation_2019/scripts/generate_insitu_predobs_heatmaps.py",
+      "sha256": "283cd82ec64af90948b311d9312e713445f2f127f7f324d712ec92e0ea715650"
+    }
+  },
+  "models": [
+    {
+      "target": "ET",
+      "horizon_days": 7,
+      "model_id": "001_base_7var_weekly_ARconvlstm_7d_low_lr_clip",
+      "architecture": "autoregressive",
+      "prediction_path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/001_base_7var_weekly_ARconvlstm_7d_low_lr_clip/endpoint_predictions_2019.npz",
+      "prediction_sha256": "b13a8a9fe3ff43b01b6abf4d541ba0443a5958e2e92471de40e50bddff3d2db9"
+    },
+    {
+      "target": "ET",
+      "horizon_days": 30,
+      "model_id": "029_base_7var_monthly_Seq2seqconvlstm_30d_compact_1layer",
+      "architecture": "seq2seq",
+      "prediction_path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/029_base_7var_monthly_Seq2seqconvlstm_30d_compact_1layer/endpoint_predictions_2019.npz",
+      "prediction_sha256": "206c31fbbb250f3fd493d19ecabab6177997f4e79aca969d18f9ad59b60fb8df"
+    },
+    {
+      "target": "ET",
+      "horizon_days": 90,
+      "model_id": "034_base_7var_seasonal_ARconvlstm_90d_compact_1layer",
+      "architecture": "autoregressive",
+      "prediction_path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/034_base_7var_seasonal_ARconvlstm_90d_compact_1layer/endpoint_predictions_2019.npz",
+      "prediction_sha256": "0473b001687fcb83afe836c983a7bea3f30065327760dacc6382481f176d955e"
+    },
+    {
+      "target": "SM",
+      "horizon_days": 7,
+      "model_id": "007_base_7var_weekly_DEconvlstm_7d_low_lr_wd_hidden48",
+      "architecture": "encdec",
+      "prediction_path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/007_base_7var_weekly_DEconvlstm_7d_low_lr_wd_hidden48/endpoint_predictions_2019.npz",
+      "prediction_sha256": "6d2622bf379ce2a52a6ee19b6cef570fc51426b35cd7c0000a1aaab91b7a5445"
+    },
+    {
+      "target": "SM",
+      "horizon_days": 30,
+      "model_id": "024_base_7var_monthly_DEconvlstm_30d_compact_1layer",
+      "architecture": "encdec",
+      "prediction_path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/024_base_7var_monthly_DEconvlstm_30d_compact_1layer/endpoint_predictions_2019.npz",
+      "prediction_sha256": "541e21929e67702233b2ffb87b331a175fd6b2a33ca5eeedf6707e025d8ba5e3"
+    },
+    {
+      "target": "SM",
+      "horizon_days": 90,
+      "model_id": "037_base_7var_seasonal_DEconvlstm_90d_low_lr_wd_hidden48",
+      "architecture": "encdec",
+      "prediction_path": "manuscript_figures/results/data/training_policy_v2/pooled_predictions/037_base_7var_seasonal_DEconvlstm_90d_low_lr_wd_hidden48/endpoint_predictions_2019.npz",
+      "prediction_sha256": "f035c58b2360aa5f5f8a44b9bf0ac097fae42b06a452d2936685b9ed14158a50"
+    }
+  ],
+  "figure_method": {
+    "template": "independent_holdout_2020/scripts/generate_2020_results_figures.py",
+    "density": "Matplotlib hexbin density matching the legacy non-spatial prediction-versus-observation figures; empty bins rendered white; shared target-specific logarithmic count scale",
+    "color": "viridis",
+    "reference_line": "dashed 1:1 line; not a fitted regression",
+    "metrics": "RMSE and KGE computed from all finite grid-cell-day pairs, including pairs outside display limits",
+    "panels": {
+      "ET": {
+        "density_method": "matplotlib hexbin",
+        "hexbin_gridsize": 180,
+        "occupied_bin_glyph": "hexagon",
+        "shared_axis_limits": [
+          0.0,
+          10.0
+        ],
+        "shared_color_scale_log10_max": 1.6020599913279625,
+        "maximum_bin_count": 40,
+        "panels": {
+          "a": {
+            "target": "ET",
+            "horizon_days": 7,
+            "model_id": "001_base_7var_weekly_ARconvlstm_7d_low_lr_clip",
+            "architecture": "autoregressive",
+            "metrics_all_finite_pairs": {
+              "N": 4167,
+              "source_stations": 14,
+              "grid_cells": 12,
+              "RMSE": 1.4332065735363206,
+              "KGE": 0.5321550196137117,
+              "mean_bias": -0.30532145436973723,
+              "Pearson_r": 0.6129576174986158
+            },
+            "display": {
+              "axis_min": 0.0,
+              "axis_max": 10.0,
+              "paired_finite": 4167,
+              "in_bounds": 4166,
+              "out_of_bounds_union": 1,
+              "observed_underflow": 0,
+              "observed_overflow": 1,
+              "prediction_underflow": 0,
+              "prediction_overflow": 0,
+              "retained_percent": 99.97600191984641
+            }
+          },
+          "b": {
+            "target": "ET",
+            "horizon_days": 30,
+            "model_id": "029_base_7var_monthly_Seq2seqconvlstm_30d_compact_1layer",
+            "architecture": "seq2seq",
+            "metrics_all_finite_pairs": {
+              "N": 4167,
+              "source_stations": 14,
+              "grid_cells": 12,
+              "RMSE": 1.4002457794754122,
+              "KGE": 0.5084541929189585,
+              "mean_bias": -0.28346308734409964,
+              "Pearson_r": 0.6169259267924463
+            },
+            "display": {
+              "axis_min": 0.0,
+              "axis_max": 10.0,
+              "paired_finite": 4167,
+              "in_bounds": 4165,
+              "out_of_bounds_union": 2,
+              "observed_underflow": 0,
+              "observed_overflow": 1,
+              "prediction_underflow": 1,
+              "prediction_overflow": 0,
+              "retained_percent": 99.95200383969282
+            }
+          },
+          "c": {
+            "target": "ET",
+            "horizon_days": 90,
+            "model_id": "034_base_7var_seasonal_ARconvlstm_90d_compact_1layer",
+            "architecture": "autoregressive",
+            "metrics_all_finite_pairs": {
+              "N": 4167,
+              "source_stations": 14,
+              "grid_cells": 12,
+              "RMSE": 1.4270639360930566,
+              "KGE": 0.4951439932301961,
+              "mean_bias": -0.16792897796484824,
+              "Pearson_r": 0.5855138016490358
+            },
+            "display": {
+              "axis_min": 0.0,
+              "axis_max": 10.0,
+              "paired_finite": 4167,
+              "in_bounds": 4166,
+              "out_of_bounds_union": 1,
+              "observed_underflow": 0,
+              "observed_overflow": 1,
+              "prediction_underflow": 0,
+              "prediction_overflow": 0,
+              "retained_percent": 99.97600191984641
+            }
+          }
+        }
+      },
+      "SM": {
+        "density_method": "matplotlib hexbin",
+        "hexbin_gridsize": 180,
+        "occupied_bin_glyph": "hexagon",
+        "shared_axis_limits": [
+          0.0,
+          0.6
+        ],
+        "shared_color_scale_log10_max": 1.2304489213782739,
+        "maximum_bin_count": 17,
+        "panels": {
+          "a": {
+            "target": "SM",
+            "horizon_days": 7,
+            "model_id": "007_base_7var_weekly_DEconvlstm_7d_low_lr_wd_hidden48",
+            "architecture": "encdec",
+            "metrics_all_finite_pairs": {
+              "N": 6466,
+              "source_stations": 20,
+              "grid_cells": 20,
+              "RMSE": 0.07851993493944333,
+              "KGE": 0.4510273856860699,
+              "mean_bias": 0.027072543474900047,
+              "Pearson_r": 0.6342432372170973
+            },
+            "display": {
+              "axis_min": 0.0,
+              "axis_max": 0.6,
+              "paired_finite": 6466,
+              "in_bounds": 6466,
+              "out_of_bounds_union": 0,
+              "observed_underflow": 0,
+              "observed_overflow": 0,
+              "prediction_underflow": 0,
+              "prediction_overflow": 0,
+              "retained_percent": 100.0
+            }
+          },
+          "b": {
+            "target": "SM",
+            "horizon_days": 30,
+            "model_id": "024_base_7var_monthly_DEconvlstm_30d_compact_1layer",
+            "architecture": "encdec",
+            "metrics_all_finite_pairs": {
+              "N": 6466,
+              "source_stations": 20,
+              "grid_cells": 20,
+              "RMSE": 0.08496072808207784,
+              "KGE": 0.3469804204466893,
+              "mean_bias": 0.033076120958299135,
+              "Pearson_r": 0.5712932611020612
+            },
+            "display": {
+              "axis_min": 0.0,
+              "axis_max": 0.6,
+              "paired_finite": 6466,
+              "in_bounds": 6466,
+              "out_of_bounds_union": 0,
+              "observed_underflow": 0,
+              "observed_overflow": 0,
+              "prediction_underflow": 0,
+              "prediction_overflow": 0,
+              "retained_percent": 100.0
+            }
+          },
+          "c": {
+            "target": "SM",
+            "horizon_days": 90,
+            "model_id": "037_base_7var_seasonal_DEconvlstm_90d_low_lr_wd_hidden48",
+            "architecture": "encdec",
+            "metrics_all_finite_pairs": {
+              "N": 6466,
+              "source_stations": 20,
+              "grid_cells": 20,
+              "RMSE": 0.08353965757367547,
+              "KGE": 0.3345594345017373,
+              "mean_bias": 0.03398774513922128,
+              "Pearson_r": 0.6074450003956755
+            },
+            "display": {
+              "axis_min": 0.0,
+              "axis_max": 0.6,
+              "paired_finite": 6466,
+              "in_bounds": 6466,
+              "out_of_bounds_union": 0,
+              "observed_underflow": 0,
+              "observed_overflow": 0,
+              "prediction_underflow": 0,
+              "prediction_overflow": 0,
+              "retained_percent": 100.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "outputs": {
+    "figures": [
+      {
+        "path": "insitu_validation_2019/figures/seed_vs_ameriflux_et_density_2019.png",
+        "bytes": 820534,
+        "sha256": "ea9783e9602f4ccfbf1637857b617fff1cd65026b5c288ac45298826e09f2dff"
+      },
+      {
+        "path": "insitu_validation_2019/figures/seed_vs_ameriflux_et_density_2019.pdf",
+        "bytes": 336818,
+        "sha256": "92eb17dc32a36fe62118b0781c728b81a298eb8f6cf1d538631d8ada32160e13"
+      },
+      {
+        "path": "insitu_validation_2019/figures/seed_vs_scan_sm_density_2019.png",
+        "bytes": 889406,
+        "sha256": "ca047a34609f317fc3c6869d982abcbd607f687ffb91b9f91b47f76073742437"
+      },
+      {
+        "path": "insitu_validation_2019/figures/seed_vs_scan_sm_density_2019.pdf",
+        "bytes": 435049,
+        "sha256": "70a9439e38706e215ba059b1cc6cdf075c02e1852bb20f7c5f5cceabe9cbe7ca"
+      }
+    ],
+    "paired_values": {
+      "path": "insitu_validation_2019/data/paired_gridcell_day_values.csv",
+      "rows": 31899,
+      "sha256": "a1d2d77fa978c0ab5f630f6d0a1ab6ebe3aa25f1957f697bb55ebd626eb0499b"
+    },
+    "metrics": {
+      "path": "insitu_validation_2019/data/insitu_metrics.csv",
+      "sha256": "ec8d99716ae55da277a485e35726faecd1f33a8e30de54a895e5bfb55e1a2694"
+    },
+    "station_mapping": {
+      "path": "insitu_validation_2019/data/station_to_seed_grid_mapping.csv",
+      "sha256": "d621ae1e63a1132d0e888968fe50776fcc046b1df42b5296a9030357c1d19e8b"
+    }
+  }
+}
