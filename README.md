@@ -1,32 +1,26 @@
-# SEED: ELM-informed drought forecasting
+# SEED drought forecasting
 
-Research code and supporting artifacts for **Integrating the E3SM Land Model (ELM) and Deep Learning for Drought Forecasting**.
+SEED predicts evapotranspiration (ET) and soil moisture (SM) across the Great Plains from past weather. The models learn from simulations produced by the E3SM Land Model (ELM). The study tests how closely their forecasts match ELM output and where they improve on simple baselines.
 
-SEED investigates how well convolutional long short-term memory (ConvLSTM) models can predict evapotranspiration (ET) and soil moisture (SM) across the Great Plains from historical meteorological forcing. The study evaluates agreement with ELM, skill relative to persistence and training climatology, comparisons with station and satellite observations, spatial damping, joint ET–SM dryness, and computational cost.
+This repository accompanies *Integrating the E3SM Land Model (ELM) and Deep Learning for Drought Forecasting*.
 
-[Methods and reproduction](docs/reproducibility.md) · [Figures and tables](docs/paper-code-map.md) · [Data requirements](docs/data.md) · [Scientific audit](docs/manuscript-audit.md) · [Citation](CITATION.cff)
+[Methods](docs/reproducibility.md) · [Data](docs/data.md) · [Figures and tables](docs/paper-code-map.md) · [Citation](CITATION.cff)
 
-## Study design
+## How the models work
 
-Seven historical forcing fields from the North American Land Data Assimilation System (NLDAS) enter separate ET and SM models. Each model returns one endpoint map at its forecast lead. Inputs end at the forecast origin; no future forcing enters the models.
+SEED uses convolutional long short-term memory (ConvLSTM) networks. Each model takes seven daily weather fields from the North American Land Data Assimilation System (NLDAS) and predicts one ET or SM map for a future date. Inputs contain only weather from the forecast origin and earlier.
 
-| Component | Experiment |
+| Forecast lead | Weather history |
 |---|---|
-| Inputs | Precipitation, air temperature, wind speed, specific humidity, surface pressure, and shortwave/longwave radiation |
-| Targets | ELM-derived ET (mm/day); volumetric SM (m³/m³) at approximately 6.2 cm depth |
-| Forecast leads | 7, 30, and 90 days, using 10, 45, and 135 days of input history, respectively |
-| Model families | Sequence-to-map, encoder-decoder, and autoregressive ConvLSTM; six models selected separately by target and lead |
-| Training | 2015–2018 |
-| Model selection | 2019 ELM-based validation |
-| Independent test | 2020 agreement with ELM, with model selection frozen |
-| Observational comparisons | 2019 AmeriFlux, SCAN, MODIS, and SMAP benchmarks |
-| Spatial support | Native ELM domain: 140 × 93; padded model grid: 142 × 95 |
+| 7 days | 10 days |
+| 30 days | 45 days |
+| 90 days | 135 days |
 
-The [reproduction guide](docs/reproducibility.md#forecast-contract) specifies endpoint indexing, normalization, model selection, and evaluation masks. The [selected-model table](figures/tables/table02_selected_models.csv) identifies each architecture and original run.
+The models were trained on 2015–2018 data and selected using 2019 validation. The six selected models were then evaluated against 2020 ELM output without further selection. The [methods](docs/reproducibility.md#forecast-contract) explain preprocessing and evaluation, and the [model table](figures/tables/table02_selected_models.csv) records the chosen architectures.
 
-## Results and interpretation
+## Results
 
-The table below reports pooled **2020 root mean square error (RMSE) against ELM** on the common finite support of SEED, persistence, and training climatology. Lower values indicate closer agreement with ELM. Values are rounded from [Table 4](figures/tables/table04_pooled_metrics.csv), which also contains Kling–Gupta efficiency (KGE), sample counts, model identifiers, and full precision.
+The table gives pooled root mean square error (RMSE) against ELM for 2020. Each comparison uses the same grid cells and dates with finite values in ELM and every forecast. Lower values mean closer agreement with ELM.
 
 | Target | Lead | SEED RMSE | Persistence RMSE | Training-climatology RMSE |
 |---|---|---|---|---|
@@ -37,22 +31,15 @@ The table below reports pooled **2020 root mean square error (RMSE) against ELM*
 | SM (m³/m³) | 30 days | 0.04797 | 0.04759 | 0.04965 |
 | SM (m³/m³) | 90 days | 0.05197 | 0.06317 | 0.04965 |
 
-ET improves on both RMSE baselines at all three leads. SM results are mixed: persistence has lower RMSE at 7 and 30 days, and training climatology has lower RMSE at 90 days. Persistence uses an ELM land state available at the forecast origin, while SEED receives meteorological history. KGE rankings can differ from RMSE rankings; both metrics are retained in the source table.
+SEED has lower ET RMSE than both baselines at every lead. For SM, persistence has lower RMSE at 7 and 30 days, and training climatology has lower RMSE at 90 days. Persistence carries forward the latest ELM state, giving it land-state information that SEED does not receive. The [full results](figures/tables/table04_pooled_metrics.csv) include unrounded values and Kling–Gupta efficiency scores.
 
-The broader evaluation is organized around these questions:
+These numbers describe agreement with ELM. Separate comparisons with [station observations](figures/data/observations/insitu_metrics.csv) and [satellite data](figures/data/observations/satellite_metrics.csv) cover 2019, the same year used for model selection.
 
-| Research question | Evidence |
-|---|---|
-| How well are endpoint fields and their spatial variability reproduced? | [Figures 8–13](docs/paper-code-map.md#figures), [spatial damping results](figures/tables/table05_spatial_damping.csv) |
-| How do predictions compare with observations? | [Station metrics](figures/data/observations/insitu_metrics.csv), [satellite metrics](figures/data/observations/satellite_metrics.csv), Figures 4–7 |
-| What does concurrent low ET and SM indicate? | [Joint dryness analysis](docs/reproducibility.md#joint-dryness-and-damping), [USDM case-selection evidence](docs/evidence/usdm_2020_case_selection.json), Figures 14–15 |
-| What is the cost of producing an ET–SM endpoint pair? | [Runtime measurements](figures/tables/table06_runtime.csv), [allocations and timing boundaries](docs/reproducibility.md#runtime) |
+The [spatial analysis](figures/tables/table05_spatial_damping.csv) measures how much spatial variation the predictions lose. A [joint dryness score](docs/reproducibility.md#joint-dryness-and-damping) combines low ET and SM, though it has not been calibrated as a drought probability. The [study audit](docs/manuscript-audit.md) explains the choice of U.S. Drought Monitor comparison dates and other limitations. The [runtime comparison](docs/reproducibility.md#runtime) specifies the CPU and GPU allocations and what each timing includes.
 
-The independent 2020 test measures ELM agreement. Observations were not fitting targets, but their 2019 comparison year was also used for model selection. The joint dryness score is an experimental indicator, not a calibrated drought probability or an official U.S. Drought Monitor forecast. USDM case selection, normalization limitations, spatial support, and the scope of CPU/GPU runtime comparisons are documented in the [scientific audit](docs/manuscript-audit.md).
+## Reproducing the results
 
-## Reproduce the research
-
-Start with the six manuscript tables, which can be rebuilt from committed configurations and derived results using Python's standard library:
+You can rebuild the paper's six tables from the saved results using Python's standard library.
 
 ```bash
 GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/Pabbaszadeh/Drought-Forecasting.git
@@ -60,41 +47,37 @@ cd Drought-Forecasting
 python scripts/analysis/build_tables.py --output outputs/tables
 ```
 
-This rebuilds the table files from archived results; it does not rerun the underlying experiments. The clone command leaves model weights as Git LFS pointers until they are needed for inference.
+This rebuilds the tables from archived experiments. The clone skips model weights, which can be downloaded later with Git LFS.
 
-For metrics and figure workflows, use Python 3.10–3.13 (3.11 recommended) and install the research dependencies:
+For analysis and figure generation, use Python 3.10–3.13. Python 3.11 is recommended.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[data,figures,analysis,test]'
-python scripts/evaluate/evaluate_predictions.py tests/fixtures/tiny_predictions.npz \
-  --output outputs/tiny_metrics.json
 python -m pytest tests/unit tests/integration/test_figure_data.py
 ```
 
-The tiny fixture checks the evaluation pipeline; it is not a study result. Research workflows run without the web application. Follow the [reproduction guide](docs/reproducibility.md) for figure generation, preprocessing, frozen inference, training, observational comparisons, and runtime verification.
+The [reproduction guide](docs/reproducibility.md) has commands for running the models and regenerating figures. It also explains which checks use archived predictions and which require new model runs.
 
-Small derived fields, metric tables, figure images, configurations, and provenance records are included. Six selected checkpoints are tracked with Git LFS. Raw forcing, full ELM archives, curated observational packages, and bulk prediction arrays are external; the [data guide](docs/data.md) lists their layouts and recorded hashes. Full experiment reproduction requires those inputs.
+Derived figure data and result tables are included here. Selected model weights are stored with Git LFS. Repeating the full experiments requires external weather and ELM data, along with curated observation packages for the station and satellite comparisons. The [data guide](docs/data.md) lists the files needed for each analysis.
 
-## Repository guide
+## Finding the code
 
-| Path | Research material |
+| Directory | Contents |
 |---|---|
-| [`src/seed/`](src/seed) | Preprocessing, historical training, evaluation metrics, and joint dryness methods |
-| [`configs/`](configs) | Selected model settings and evaluation contracts |
-| [`checkpoints/`](checkpoints) | Frozen models, normalization statistics, grid, and selection manifest |
-| [`scripts/`](scripts) | Data preparation, training, inference, analysis, and runtime workflows |
-| [`figures/`](figures) | Manuscript figures, compact analysis inputs, and six result tables |
-| [`docs/`](docs) | Reproduction instructions, paper-to-code map, data provenance, and scientific audit |
-| [`tests/`](tests) | Research unit tests and integration checks; companion-app checks are separate |
+| [`src/seed/`](src/seed) | Model training and scientific methods |
+| [`configs/`](configs) | Settings for the selected models and evaluation |
+| [`checkpoints/`](checkpoints) | Saved model weights and normalizers |
+| [`scripts/`](scripts) | Commands for data preparation and experiments |
+| [`figures/`](figures) | Paper figures and their underlying data |
+| [`docs/`](docs) | Reproduction instructions and study records |
+| [`tests/`](tests) | Checks for the research code and application |
 
-This release follows the September 2026 manuscript, `SEED_Manuscript_20260902 (1).pdf`. The [paper-to-code map](docs/paper-code-map.md) covers its 16 figures and six tables; the manuscript itself is not distributed here. The [release validation record](docs/validation.md) describes the checks performed for that release and their limits.
+An [optional map viewer](apps/README.md) lets you inspect model outputs interactively.
 
-## Citation and license
+## Paper and citation
 
-Use [CITATION.cff](CITATION.cff) for the manuscript title and authors when citing this work. Source code is provided under the [MIT license](LICENSE); external datasets retain their applicable provider terms.
+This release follows the September 2026 manuscript. The [figure guide](docs/paper-code-map.md) maps its 16 figures and six tables to the code. The manuscript itself is not included. The [validation record](docs/validation.md) describes the checks completed for that release.
 
-## Companion visualization
-
-An optional FastAPI/Next.js application provides interactive inspection of ET, SM, and experimental dryness maps. Its installation, data configuration, and browser checks are in the [companion application guide](apps/README.md).
+Use [CITATION.cff](CITATION.cff) when citing the work. The code is licensed under [MIT](LICENSE). External datasets retain their provider terms.
