@@ -15,13 +15,13 @@ Reference: `SEED_Manuscript_20260902 (1).pdf`, 27 pages. Figure and table number
 | 3.6, station comparisons | `scripts/analysis/insitu_2019.py`; AmeriFlux/SCAN archives and locked 2019 predictions | `python scripts/analysis/insitu_2019.py --input-root "$SEED_INPUT_ROOT"` |
 | 3.7, satellite comparisons | `scripts/analysis/satellite_2019.py`; SMAP, MODIS, and locked 2019 predictions | `python scripts/analysis/satellite_2019.py --input-root "$SEED_INPUT_ROOT"` |
 | 3.8, joint dryness | `src/seed/dryness/msdi.py`; 2015–2018 circular climatology and paired endpoint maps | `circular_climatology`, `score_fields`; exercised by damping analysis |
-| 3.9, application | `apps/api`, `apps/web`; checkpoint statistics, frozen models, NLDAS history | API and web commands in `README.md`; browser tests under `tests/browser` |
+| 3.9, application | `apps/api`, `apps/web`; checkpoint statistics, frozen models, NLDAS history | Setup and checks in the [companion application guide](../apps/README.md); browser tests under `tests/browser` |
 | 3.10, runtime | `scripts/benchmark`; external ELM cases and model-ready inputs | `run_case_repetitions.py`, `benchmark_warm_inference.py`, `aggregate_results.py`; see `docs/reproducibility.md` |
 | 4.7, USDM context | `src/seed/evaluation/categories.py`; published two-case cache and optional official polygons | `python scripts/analysis/usdm_2020.py`; selection evidence under `docs/evidence` |
 
 ## Figures
 
-Files below are under `figures/final`. Commands run from the repository root. Analysis scripts write regenerated figures under `outputs`; they leave the published images intact.
+Files below are under `figures/final`. Commands run from the repository root. Analysis scripts write to `outputs` by default. Figure renderers have their own output defaults; the [archived-results workflow](reproducibility.md#start-with-archived-results) passes explicit output paths to keep regenerated Figures 9–14 separate from the committed images.
 
 | Figure | Output stem | Inputs and reproduction |
 |---|---|---|
@@ -52,7 +52,7 @@ Figures 9–14 retain the existing release's derived-data renderings under corre
 
 ## Tables
 
-Run `python scripts/analysis/build_tables.py`. CSVs under `figures/tables` retain source precision and useful identifiers; they are not rounded transcriptions of the PDF.
+Run `python scripts/analysis/build_tables.py --output outputs/tables` to rebuild the six tables separately from the committed versions. CSVs under `figures/tables` retain source precision and useful identifiers; they are not rounded transcriptions of the PDF.
 
 | Table | Output | Source |
 |---|---|---|

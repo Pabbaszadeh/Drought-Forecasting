@@ -1,4 +1,74 @@
-# Reproduction
+# Research reproduction
+
+This guide covers the experiments and analyses behind [SEED](../README.md). All commands run from the repository root. The [paper-to-code map](paper-code-map.md) connects manuscript sections, figures, and tables to their implementations; the [data guide](data.md) describes external inputs.
+
+## Research environment
+
+Use Python 3.10–3.13; Python 3.11 is recommended. For preprocessing, analysis, figures, and research tests:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -e '.[data,figures,analysis,test]'
+```
+
+Add TensorFlow when running training or frozen model inference. Frozen checkpoints require TensorFlow 2.16–2.20; the `ml` extra installs that range. Retrieve the weights with Git LFS when using frozen models:
+
+```bash
+python -m pip install -e '.[ml]'
+git lfs install --local
+git lfs pull
+```
+
+Saved-result analysis does not require model weights or a running application. The [companion application](../apps/README.md) has its own setup and checks.
+
+## Start with archived results
+
+Choose the workflow that matches the evidence you want to reproduce:
+
+| Workflow | Required material | What it establishes |
+|---|---|---|
+| Rebuild six tables | Committed configs and CSVs; Python standard library | Table generation from saved experiment results |
+| Verify cached metrics and runtime summaries; render figures | Committed compact fields and timing records; research environment | Analysis and rendering from archived outputs |
+| Recompute full-year, station, satellite, and damping analyses | External predictions, observations, and target archives | Reproduction of analysis using the recorded model outputs |
+| Run frozen inference | LFS checkpoints, saved normalizers, aligned forcing, and missing-input mask | New endpoints from the selected models |
+| Retrain models or rerun ELM benchmarks | Matching training data or ELM cases, dependencies, and compute | New experiment runs; numerical parity depends on the environment |
+
+These commands use only committed inputs and write to `outputs/`:
+
+```bash
+python scripts/analysis/build_tables.py --output outputs/tables
+python scripts/evaluate/evaluate_predictions.py tests/fixtures/tiny_predictions.npz \
+  --output outputs/tiny_metrics.json
+python scripts/analysis/usdm_2020.py
+python scripts/benchmark/verify_runtime.py
+python figures/scripts/generate_figures_09_13.py --output-dir outputs/figures
+python figures/scripts/generate_figure14.py \
+  --output outputs/figures/figure14_joint_et_sm_dryness.png
+python scripts/evaluate/verify_figure_resolution.py --figure-dir outputs/figures
+```
+
+The tiny fixture is a pipeline check, not a study result. Cached USDM metrics cover the two selected cases; their selection is documented in the [scientific audit](manuscript-audit.md). Runtime verification recomputes summaries from saved repetitions, rather than measuring a new run. Map rendering may download Cartopy basemap resources on first use.
+
+Run the research checks separately from application checks:
+
+```bash
+python -m pytest tests/unit tests/integration/test_figure_data.py
+ruff check src scripts figures tests/unit tests/integration/test_figure_data.py
+```
+
+## Prepare external inputs
+
+For raw forcing and ELM histories, the preprocessing entry points are:
+
+```bash
+python scripts/prepare_data/prepare_nldas.py data/raw/clmforc.nldas.2020-*.nc \
+  --output data/processed/clmforc.nldas.2020.daily.nc
+python scripts/prepare_data/prepare_elm_targets.py data/raw/elm_history.nc \
+  --et-output data/processed/elm_et.nc --sm-output data/processed/elm_sm.nc
+```
+
+These example paths must be populated with compatible source files. Preserve the historical precipitation aggregation, ET conversion, soil-layer selection, no-leap calendar, and grid alignment described in the [data guide](data.md). Set `SEED_INPUT_ROOT` to the external archive root for the analysis and inference commands below; its expected layout is listed in that guide.
 
 ## Forecast contract
 
